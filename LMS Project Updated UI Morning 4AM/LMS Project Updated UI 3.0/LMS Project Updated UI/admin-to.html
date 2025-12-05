@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Topic Management</title>
+    <link rel="stylesheet" href="/css/style.css"> <style>
+        .admin-section { max-width: 900px; margin: 30px auto; padding: 20px; }
+        .form-group label { font-weight: bold; }
+        .topic-list-container { margin-top: 40px; }
+        .topic-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .topic-table th, .topic-table td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        .topic-table th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <div class="admin-section">
+        <a href="admin-courses.html" class="btn btn-secondary" style="margin-bottom: 20px;">← Back to Courses</a>
+        
+        <h2>Topic Management for: <span id="course-title">Loading...</span></h2>
+        <p>Course ID: <code id="course-id">...</code></p>
+        
+        <div id="status-message" class="error" style="display: none;"></div>
+
+        <div class="card">
+            <h3>Add New Topic</h3>
+            <form id="addTopicForm">
+                <div class="form-group">
+                    <label for="title">Topic Title</label>
+                    <input type="text" id="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="videoUrl">Video URL (Embed Link)</label>
+                    <input type="url" id="videoUrl" required placeholder="e.g., https://www.youtube.com/embed/...">
+                </div>
+                <div class="form-group">
+                    <label for="notes">Topic Notes (HTML or Text)</label>
+                    <textarea id="notes" rows="5" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="assignment">Assignment Question</label>
+                    <textarea id="assignment" rows="3" required></textarea>
+                </div>
+                <button type="submit" id="addTopicButton" class="btn btn-primary">Add Topic</button>
+            </form>
+        </div>
+        
+        <div class="topic-list-container">
+            <h3>Existing Topics (<span id="topic-count">0</span>)</h3>
+            <div id="topicList">
+                <p id="loadingMessage">Loading topics...</p>
+                </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/admin-check.js"></script> <script src="js/admin-topics.js"></script>
+</body>
+</html>

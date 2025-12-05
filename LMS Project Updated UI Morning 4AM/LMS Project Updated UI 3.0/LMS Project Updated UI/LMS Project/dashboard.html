@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Student Dashboard - LSM Portal</title>
+    <link rel="stylesheet" href="css/main.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-purple: #6c5ce7;
+            --primary-dark: #341f97;
+            --pista-green: #00b894;
+            --bg-color: #f3f4ff;
+            --white: #ffffff;
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+            --shadow-light: 0 4px 15px rgba(0,0,0,0.08);
+            --shadow-deep: 0 15px 35px rgba(72, 52, 212, 0.08);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background: var(--bg-color);
+            display: flex;
+            color: var(--text-dark);
+            scroll-behavior: smooth;
+        }
+
+        .dashboard-wrapper {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+            background: var(--bg-color);
+        }
+
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, var(--primary-purple) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem 1rem;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.14);
+            border-radius: 0 20px 20px 0;
+            z-index: 50;
+            border-right: 1px solid rgba(255,255,255,0.15);
+            backdrop-filter: blur(4px);
+        }
+        .logo-area {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+        .sidebar-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .sidebar-nav li {
+            margin-bottom: 0.7rem;
+        }
+        .sidebar-nav a {
+            color: rgba(255, 255, 255, 0.92);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.9rem 1rem;
+            border-radius: 12px;
+            transition: background 0.3s, color 0.3s;
+            position: relative;
+            font-size: 1rem;
+        }
+        .sidebar-nav a:hover {
+            background: rgba(255,255,255,0.13);
+        }
+        .sidebar-nav .active a {
+            background: var(--white);
+            color: var(--primary-purple);
+            font-weight: 600;
+            box-shadow: var(--shadow-light);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            border-bottom: 2px solid var(--pista-green);
+            padding-bottom: 1rem;
+        }
+        .dashboard-header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            color: var(--primary-purple);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 0.7rem;
+            border-radius: 25px;
+            background: var(--white);
+            box-shadow: var(--shadow-light);
+            cursor: pointer;
+            transition: box-shadow 0.3s;
+        }
+        .profile-info:hover {
+            box-shadow: var(--shadow-deep);
+        }
+        .profile-name {
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+        .profile-avatar-sm {
+            width: 42px;
+            height: 42px;
+            background: var(--pista-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+            border: 2px solid var(--primary-purple);
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.1rem;
+            margin-bottom: 3rem;
+        }
+        .card {
+            background: linear-gradient(135deg, #ffffff, #f8f9ff);
+            border-radius: 17px;
+            padding: 1.9rem;
+            box-shadow: var(--shadow-light);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+            border-left: 6px solid transparent;
+            transform-origin: center;
+        }
+        .card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: var(--shadow-deep);
+        }
+        .card h3 {
+            margin: 0 0 0.8rem;
+            color: var(--text-light);
+            font-size: 0.97em;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+        .card p {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            line-height: 1;
+        }
+        .card:nth-child(1) { border-left-color: var(--pista-green); }
+        .card:nth-child(2) { border-left-color: var(--primary-purple); }
+        .card:nth-child(3) {
+          border-left-color: #ff9f43; 
+          background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+          color: #2d3436;
+        }
+        .card:nth-child(3) h3 { color: #cc6600; }
+        .card:nth-child(3) p { color: #2d3436; }
+
+        .dashboard-section {
+            background: var(--white);
+            border-radius: 17px;
+            padding: 2.2rem;
+            box-shadow: var(--shadow-light);
+            margin-top: 1.5rem;
+        }
+        .dashboard-section h2 {
+            margin-top: 0;
+            font-size: 1.5rem;
+            color: var(--primary-purple);
+            border-bottom: 2px solid var(--pista-green);
+            padding-bottom: 9px;
+            margin-bottom: 1.4rem;
+            display: inline-block;
+        }
+
+        .activity-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.2rem;
+        }
+        .activity-item {
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            border: 1px solid #f0f0ff;
+            background: #fafbff;
+            margin-bottom: 1.2rem;
+        }
+        .activity-item:last-child { margin-bottom: 0; }
+        .activity-item:hover {
+            box-shadow: var(--shadow-light);
+            background: #ffffff;
+        }
+        .activity-item strong {
+            color: var(--primary-dark);
+        }
+        .activity-item p {
+            margin: 0; font-size: 0.9em; color: var(--text-light);
+        }
+        .activity-item .status-tag {
+            font-weight: 600;
+        }
+        .activity-item .status-completed {
+            color: var(--pista-green);
+        }
+        .activity-item .status-new {
+            color: var(--primary-purple);
+        }
+
+        @media (max-width: 992px) {
+            .main-content { padding: 1.5rem; }
+            .sidebar { width: 200px; }
+        }
+        @media (max-width: 768px) {
+            .dashboard-header { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+            .profile-info { align-self: stretch; width: 100%; }
+            .dashboard-wrapper { flex-direction: column; }
+            .sidebar { width: 100%; flex-direction: row; align-items: center; justify-content: space-between; border-radius: 0 0 20px 20px;}
+            .logo-area { font-size: 0; margin-bottom: 1.2rem;}
+            .logo-area::before { content: '🎓'; font-size: 2rem;}
+            .summary-cards { grid-template-columns: 1fr; }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="logo-area">🎓 LSM Portal</div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active"><a href="dashboard.html" data-icon="🏠">🏠 <span>Dashboard</span></a></li>
+                    <li><a href="my-courses.html" data-icon="📚">📚 <span>My Courses</span></a></li>
+                    <li><a href="progress.html" data-icon="📈">📈 <span>Progress</span></a></li>
+                    <li><a href="discussions.html" data-icon="💬">💬 <span>Discussions</span></a></li>
+                    <li><a href="profile.html" data-icon="⚙️">⚙️ <span>Profile</span></a></li>
+                    <li><a href="#" id="logout-link" data-icon="🚪">🚪 <span>Logout</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="dashboard-header">
+                <h1>Hi, <span id="welcome-user-name">Loading...</span> 👋</h1> 
+                <a href="profile.html" class="profile-info">
+                    <span class="profile-name" id="user-display-name">Loading...</span>
+                    <div class="profile-avatar-sm" id="user-avatar-initials">L</div>
+                </a>
+            </header>
+
+            <section class="summary-cards">
+                <div class="card">
+                    <h3>Enrolled Courses</h3>
+                    <p id="enrolled-count">3</p>
+                </div>
+                <div class="card">
+                    <h3>Overall Progress</h3>
+                    <p id="progress-percent">45%</p>
+                </div>
+                <div class="card">
+                    <h3>Upcoming Session</h3>
+                    <p id="upcoming-session">Spring Boot Project Review</p>
+                    <small style="color:#cc6600; font-weight:600;">@ 7:00 PM IST</small>
+                </div>
+            </section>
+
+            <section class="dashboard-section">
+                <h2>Recent Activity & Updates</h2>
+                <div class="activity-list dashboard-section">
+                    <div class="activity-item">
+                        <div>
+                            <strong>Core Java: Topic 5 Quiz</strong>
+                            <p>Completed on Nov 30</p>
+                        </div>
+                        <span class="status-tag status-completed">✅ Completed</span>
+                    </div>
+                    <div class="activity-item">
+                        <div>
+                            <strong>Data Science Course: New Assignment</strong>
+                            <p>Due: Dec 5th</p>
+                        </div>
+                        <span class="status-tag status-new">✨ New</span>
+                    </div>
+                    <div class="activity-item">
+                        <div>
+                            <strong>UI/UX Design: Module 3 Video</strong>
+                            <p>Watched 80%</p>
+                        </div>
+                        <span class="status-tag" style="color:#20a39e;">⏳ In Progress</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth-check.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

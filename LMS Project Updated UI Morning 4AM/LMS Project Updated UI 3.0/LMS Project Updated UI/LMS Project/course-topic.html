@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Topic - LSM Portal</title>
+
+  <!-- Base styles -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --secondary: #1f2544;
+      --bg-soft: #f5f6fa;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      background: radial-gradient(circle at top, #e5e7eb 0, #f5f6fa 40%, #eef2ff 100%);
+      color: var(--text-main);
+    }
+
+    .page-container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ========== SIDEBAR ========== */
+
+    .topics-sidebar {
+      width: 290px;
+      background: linear-gradient(180deg, #111827, #1f2937);
+      color: #fff;
+      padding: 1.5rem 1.25rem;
+      box-shadow: 4px 0 20px rgba(15, 23, 42, 0.35);
+      position: relative;
+      z-index: 2;
+    }
+
+    .sidebar-header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .sidebar-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+    }
+
+    .sidebar-title-main {
+      font-size: 1.1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .sidebar-title-main span.icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(248, 250, 252, 0.06);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    #course-title-sidebar {
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #e5e7eb;
+      margin-top: 0.3rem;
+    }
+
+    .topic-list {
+      list-style: none;
+      padding: 0;
+      margin: 1.1rem 0 0 0;
+      max-height: calc(100vh - 170px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+
+    .topic-list::-webkit-scrollbar {
+      width: 6px;
+    }
+    .topic-list::-webkit-scrollbar-thumb {
+      background: rgba(156, 163, 175, 0.8);
+      border-radius: 999px;
+    }
+
+    .topic-item {
+      margin-bottom: 0.4rem;
+    }
+
+    .topic-item a {
+      display: flex;
+      align-items: center;
+      padding: 0.45rem 0.6rem;
+      border-radius: 10px;
+      color: #e5e7eb;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .topic-item a:hover {
+      background: rgba(249, 250, 251, 0.08);
+      transform: translateX(2px);
+    }
+
+    .topic-item.active a {
+      background: linear-gradient(135deg, #facc15, #f97316);
+      color: #1f2937;
+      font-weight: 600;
+    }
+
+    .topic-number {
+      margin-right: 0.55rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .topic-name {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ========== MAIN CONTENT ========== */
+
+    .topic-main {
+      flex: 1;
+      padding: 1.7rem 2.1rem;
+      position: relative;
+    }
+
+    .topic-main-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* Header with back + nav */
+    .topic-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.7rem;
+      gap: 1.2rem;
+    }
+
+    .left-header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex: 1;
+    }
+
+    .breadcrumb {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb span {
+      opacity: 0.9;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1.15rem;
+      background: linear-gradient(135deg, #6b7280, #4b5563);
+      color: #f9fafb;
+      border: none;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.22s ease;
+      box-shadow: 0 4px 14px rgba(55, 65, 81, 0.35);
+      width: fit-content;
+    }
+
+    .btn-back:hover {
+      background: linear-gradient(135deg, #4b5563, #374151);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(31, 41, 55, 0.45);
+    }
+
+    .btn-back:active {
+      transform: translateY(0);
+      box-shadow: 0 3px 10px rgba(31, 41, 55, 0.3);
+    }
+
+    .btn-back span.icon {
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .topic-header h1 {
+      font-size: 1.5rem;
+      margin: 0;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .topic-subtitle {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .topic-nav-buttons {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(79, 70, 229, 0.5);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+      color: #111827;
+      box-shadow: 0 3px 10px rgba(148, 163, 184, 0.4);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #e5e7eb, #d1d5db);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled,
+    .btn-secondary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* Layout grid */
+    .topic-layout {
+      display: grid;
+      grid-template-columns: 2fr 1.25fr;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem 1.5rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      backdrop-filter: blur(12px);
+    }
+
+    .card h2 {
+      margin: 0 0 0.85rem 0;
+      font-size: 1.05rem;
+      color: var(--text-main);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .card h2 span.emoji {
+      font-size: 1.1rem;
+    }
+
+    #topic-notes {
+      font-size: 0.95rem;
+      color: #374151;
+      line-height: 1.7;
+      white-space: pre-line;
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      background: #020617;
+      margin-top: 0.5rem;
+      box-shadow: 0 10px 35px rgba(15, 23, 42, 0.7);
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Assignment side */
+    .assignment-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
+      gap: 0.6rem;
+    }
+
+    #assignment-question {
+      font-size: 0.94rem;
+      color: #374151;
+      margin: 0.7rem 0 0.9rem 0;
+      line-height: 1.6;
+      background: #f9fafb;
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      border-left: 4px solid var(--primary);
+    }
+
+    #assignment-submission {
+      width: 100%;
+      min-height: 170px;
+      border-radius: 12px;
+      border: 1.8px solid #e5e7eb;
+      padding: 0.9rem 1rem;
+      resize: vertical;
+      font-family: inherit;
+      font-size: 0.93rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      background: #ffffff;
+    }
+
+    #assignment-submission:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    #submit-assignment {
+      margin-top: 0.9rem;
+      width: 100%;
+    }
+
+    /* Loading state */
+    .loading {
+      opacity: 0.7;
+      position: relative;
+    }
+
+    .loading::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border: 2px solid #e5e7eb;
+      border-top: 2px solid var(--primary);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      right: -28px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    @keyframes spin {
+      0%   { transform: translateY(-50%) rotate(0deg); }
+      100% { transform: translateY(-50%) rotate(360deg); }
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, #111827, #1f2937);
+      color: #f9fafb;
+      padding: 0.9rem 1.3rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.45);
+      z-index: 1000;
+      border: 1px solid rgba(249, 250, 251, 0.1);
+    }
+
+    /* ========== RESPONSIVE ========== */
+
+    @media (max-width: 992px) {
+      .topic-layout {
+        grid-template-columns: 1.6fr 1.1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .page-container {
+        flex-direction: column;
+      }
+
+      .topics-sidebar {
+        width: 100%;
+        max-height: 230px;
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.4);
+      }
+
+      .topic-main {
+        padding: 1.4rem 1.2rem 1.6rem;
+      }
+
+      .topic-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .topic-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.9rem;
+      }
+
+      .left-header {
+        flex-direction: column;
+      }
+
+      .topic-nav-buttons {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topic-main {
+        padding: 1.1rem 0.9rem 1.4rem;
+      }
+
+      .card {
+        padding: 1.1rem 1.1rem;
+      }
+
+      .topic-header h1 {
+        font-size: 1.25rem;
+      }
+
+      .btn-back {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .topic-nav-buttons {
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <!-- Sidebar: Topic list -->
+    <aside class="topics-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-label">Learning Path</div>
+        <div class="sidebar-title-main">
+          <span class="icon">📚</span>
+          <span>Course Topics</span>
+        </div>
+        <div id="course-title-sidebar">Course</div>
+      </div>
+
+      <ul id="sidebar-topic-list" class="topic-list">
+        <!-- JS will inject topics here -->
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="topic-main">
+      <div class="topic-main-inner">
+        <div class="topic-header">
+          <div class="left-header">
+            <button id="back-to-dashboard" class="btn-back" title="Back to Dashboard">
+              <span class="icon">←</span>
+              <span>Back to Dashboard</span>
+            </button>
+            <div>
+              <p class="breadcrumb">
+                <span>Dashboard</span> · <span>My Courses</span> · <span>Current Topic</span>
+              </p>
+              <h1 id="topic-title" class="loading">Loading topic...</h1>
+              <p class="topic-subtitle" id="topic-subtitle"></p>
+            </div>
+          </div>
+
+          <div class="topic-nav-buttons">
+            <button id="prev-topic" class="btn-secondary" type="button">Previous</button>
+            <button id="next-topic" class="btn-primary" type="button">Next</button>
+          </div>
+        </div>
+
+        <div class="topic-layout">
+          <!-- Left column: Notes + Video -->
+          <div>
+            <div class="card">
+              <h2><span class="emoji">📖</span> Topic Notes</h2>
+              <div id="topic-notes">Loading notes...</div>
+            </div>
+
+            <div class="card">
+              <h2><span class="emoji">🎥</span> Video Lecture</h2>
+              <div class="video-wrapper">
+                <iframe
+                  id="topic-video"
+                  src=""
+                  title="Topic Video"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right column: Assignment -->
+          <div>
+            <div class="card">
+  <div class="assignment-header">
+    <h2><span class="emoji">✏️</span> Assignment</h2>
+    <button id="mark-complete" class="btn-primary" type="button">
+      Mark as Complete
+    </button>
+  </div>
+
+  <!-- MCQ area -->
+  <div id="mcq-container">
+    <p id="mcq-question-text">Loading question...</p>
+    <div id="mcq-options">
+      <!-- JS se radio options inject honge -->
+    </div>
+
+    <div class="mcq-nav">
+      <button id="mcq-prev" class="btn-secondary" type="button">Previous</button>
+      <button id="mcq-next" class="btn-secondary" type="button">Next</button>
+      <button id="mcq-submit" class="btn-primary" type="button" disabled>Submit Quiz</button>
+    </div>
+
+    <p id="mcq-progress" class="topic-subtitle"></p>
+    <p id="mcq-result" class="topic-subtitle"></p>
+  </div>
+
+  <!-- Agar kisi topic me MCQ na ho, to old textarea use kar sakte ho (optional fallback) -->
+</div>
+
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Config: must define GOOGLE_SCRIPT_URL -->
+  <script src="js/config.js"></script>
+<script src="js/course-topic.js"></script>
+
+</body>
+</html>

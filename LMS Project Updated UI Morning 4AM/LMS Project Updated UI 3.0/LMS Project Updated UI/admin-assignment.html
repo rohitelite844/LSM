@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Grade Assignments</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .admin-section { max-width: 1200px; margin: 30px auto; padding: 20px; }
+        .submission-table-container { margin-top: 30px; overflow-x: auto; }
+        .submission-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .submission-table th, .submission-table td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        .submission-table th { background-color: #f2f2f2; }
+        .submission-table pre { 
+            white-space: pre-wrap; 
+            word-wrap: break-word; 
+            background: #f9f9f9; 
+            padding: 10px; 
+            border-radius: 4px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .form-group-inline { margin-top: 10px; }
+        .form-group-inline select, .form-group-inline input { margin-right: 10px; }
+    </style>
+</head>
+<body>
+    <div class="admin-section">
+        <a href="admin-dashboard.html" class="btn btn-secondary" style="margin-bottom: 20px;">← Back to Dashboard</a>
+        <h2>Grade Assignments</h2>
+        
+        <div id="status-message" class="error" style="display: none;"></div>
+
+        <div class="submission-table-container">
+            <h3>All Submissions</h3>
+            <div id="submissionList">
+                <p id="loadingMessage">Loading submissions...</p>
+                </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/admin-check.js"></script>
+    <script src="js/admin-assignments.js"></script>
+</body>
+</html>

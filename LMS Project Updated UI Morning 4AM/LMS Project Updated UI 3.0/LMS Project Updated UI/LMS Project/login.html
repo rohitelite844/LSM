@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login - LSM Portal</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <div class="form-container">
+        <h1>Student Login</h1>
+        <p>Welcome back! Please login to your account.</p>
+        
+        <form id="login-form">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" id="login-button">Login</button>
+            
+            <p id="login-message" class="error-message"></p>
+        </form>
+        
+        <p class="form-footer">New user? <a href="register.html">Create an account</a></p>
+    </div>
+
+    <script src="js/config.js"></script> <script src="js/login.js"></script>   </body>
+</html>

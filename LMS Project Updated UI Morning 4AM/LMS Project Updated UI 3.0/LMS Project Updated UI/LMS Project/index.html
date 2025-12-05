@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LSM Student Portal - Learn Smarter</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* :::::: 1. CSS VARIABLES & RESET :::::: */
+    :root {
+        --primary-purple: #9a0669;       /* Deep Royal Purple */
+        --primary-dark: #301b9e;         /* Darker Purple for gradients */
+        --pista-green: #badc58;          /* Fresh Pistachio */
+        --pista-light: #dff9fb;          /* Very light green tint */
+        --text-dark: #2d3436;
+        --text-light: #636e72;
+        --white: #ffffff;
+        --bg-color: #f6f8fa;             /* Light Gray-Blue background */
+        --shadow: 0 10px 30px rgba(72, 52, 212, 0.15); /* Soft purple shadow */
+    }
+
+    body, html {
+        margin: 0;
+        padding: 0;
+        font-family: 'Poppins', sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-dark);
+        line-height: 1.6;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+    }
+
+    *, *::before, *::after {
+        box-sizing: inherit;
+    }
+
+    /* :::::: 2. LAYOUT CONTAINERS :::::: */
+    .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+    }
+
+    /* :::::: 3. MODERN NAVBAR (Glassmorphism) :::::: */
+    .navbar {
+        background: rgba(111, 3, 106, 0.95); /* Semi-transparent Purple */
+        backdrop-filter: blur(10px);         /* Blur effect */
+        padding: 15px 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+    
+    .navbar .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .navbar .logo {
+        font-size: 1.8em;
+        font-weight: 700;
+        color: var(--white);
+        text-decoration: none;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .navbar nav ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        gap: 30px;
+    }
+
+    .navbar nav ul li a {
+        color: rgba(255,255,255,0.8);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 1rem;
+        position: relative;
+        transition: color 0.3s;
+    }
+
+    .navbar nav ul li a::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -4px;
+        left: 0;
+        background-color: var(--pista-green);
+        transition: width 0.3s;
+    }
+
+    .navbar nav ul li a:hover,
+    .navbar nav ul li a.active {
+        color: var(--white);
+    }
+    
+    .navbar nav ul li a:hover::after,
+    .navbar nav ul li a.active::after {
+        width: 100%;
+    }
+
+    /* :::::: 4. BUTTONS :::::: */
+    .auth-buttons {
+        display: flex;
+        gap: 15px;
+    }
+
+    .btn {
+        padding: 10px 24px;
+        text-decoration: none;
+        border-radius: 50px; /* Pill shape */
+        font-weight: 600;
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        display: inline-block;
+        font-size: 0.95rem;
+    }
+
+    /* Secondary Button (Login) - Transparent with White Border */
+    .btn-secondary {
+        background-color: transparent;
+        color: var(--white);
+        border-color: rgba(255,255,255,0.4);
+    }
+
+    .btn-secondary:hover {
+        border-color: var(--white);
+        background-color: rgba(255,255,255,0.1);
+    }
+
+    /* Primary Button (Register/CTA) - Pista Green */
+    .btn-primary {
+        background-color: var(--pista-green);
+        color: var(--primary-purple); /* High contrast text */
+        box-shadow: 0 4px 15px rgba(186, 220, 88, 0.4);
+    }
+
+    .btn-primary:hover {
+        background-color: #cbeb5f;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(186, 220, 88, 0.6);
+    }
+
+    .btn-lg {
+        padding: 14px 35px;
+        font-size: 1.1em;
+        margin-top: 25px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    /* :::::: 5. HERO SECTION :::::: */
+    .hero {
+        position: relative;
+        height: 65vh; /* Taller hero */
+        min-height: 500px;
+        color: white;
+        display: flex;
+        align-items: center;
+        text-align: center;
+        z-index: 1;
+        background-size: cover;
+        background-position: center;
+        transition: background-image 1s ease-in-out;
+    }
+
+    /* Purple Gradient Overlay */
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+       
+        z-index: -1;
+    }
+
+    .hero h1 {
+        font-size: 3.5em;
+        font-weight: 700;
+        margin-bottom: 15px;
+        line-height: 1.2;
+    }
+
+    .hero p {
+        font-size: 1.3em;
+        max-width: 600px;
+        margin: 0 auto 30px auto;
+        opacity: 0.9;
+    }
+
+    /* :::::: 6. SLIDESHOW (Styled as Featured Banners) :::::: */
+    .slideshow {
+        background: var(--white);
+        padding: 40px 0;
+        margin-top: -50px; /* Overlap hero slightly */
+        position: relative;
+        z-index: 10;
+        background: transparent;
+    }
+
+    .slide-container {
+        max-width: 1000px;
+        margin: auto;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+    }
+
+    .slide img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .fade {
+        animation-name: fade;
+        animation-duration: 1.5s;
+    }
+    @keyframes fade { from {opacity: .6} to {opacity: 1} }
+
+    /* :::::: 7. SECTIONS & HEADINGS :::::: */
+    section {
+        padding: 80px 0;
+    }
+
+    .section-title, h2 {
+        font-size: 2.5em;
+        font-weight: 700;
+        margin-bottom: 15px;
+        text-align: center;
+        color: var(--primary-purple);
+        position: relative;
+        display: inline-block;
+        width: 100%;
+    }
+    
+    /* Underline decoration */
+    .section-title::after {
+        content: '';
+        display: block;
+        width: 60px;
+        height: 4px;
+        background: var(--pista-green);
+        margin: 10px auto 0;
+        border-radius: 2px;
+    }
+
+    .section-subtitle {
+        text-align: center;
+        color: var(--text-light);
+        margin-bottom: 50px;
+        font-size: 1.1em;
+    }
+
+    /* :::::: 8. FEATURES (Cards) :::::: */
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 30px;
+    }
+
+    .feature-card {
+        background-color: var(--white);
+        padding: 40px 30px;
+        border-radius: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        text-align: center;
+        transition: transform 0.3s, box-shadow 0.3s;
+        border-bottom: 5px solid var(--pista-green);
+    }
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow);
+    }
+
+    .feature-card h3 {
+        color: var(--primary-dark);
+        margin: 15px 0;
+        font-size: 1.4em;
+    }
+
+    /* :::::: 9. COURSES :::::: */
+    .popular-courses {
+        background-color: var(--pista-light); /* Subtle Green Tint Background */
+    }
+
+    .course-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 30px;
+    }
+
+    .course-card {
+        background-color: var(--white);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+        border: 1px solid rgba(0,0,0,0.03);
+    }
+
+    .course-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow);
+    }
+
+    .course-image-container img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+
+    .course-header {
+        padding: 20px 20px 5px 20px;
+    }
+    .course-header h3 {
+        color: var(--primary-purple);
+        font-size: 1.3em;
+        margin: 0;
+    }
+    
+    .course-info {
+        padding: 0 20px;
+        color: var(--text-light);
+    }
+
+    .course-footer {
+        padding: 15px 20px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid #eee;
+        margin-top: 15px;
+    }
+    
+    /* Example button inside course card */
+    .course-btn {
+        color: var(--primary-purple);
+        font-weight: 700;
+        text-decoration: none;
+        font-size: 0.9em;
+    }
+
+    /* :::::: 10. TESTIMONIALS :::::: */
+   /* :::::: 10. TESTIMONIALS (IMPRESSIVE & COLORFUL REDESIGN) :::::: */
+    .testimonials {
+        /* Section background ko thoda sa tint dete hain taaki white cards pop karein */
+        background: linear-gradient(to bottom, var(--bg-color), #ece9f5);
+        padding: 100px 0; /* Thodi zyada breathing space */
+        text-align: center;
+    }
+
+    .testimonial-card {
+        background-color: var(--white); /* Pure white for max contrast */
+        padding: 50px 40px 40px 40px; /* Top padding zyada taaki icon fit ho */
+        border-radius: 24px; /* Zyada rounded corners for modern look */
+        
+        /* Impressive Soft Purple Shadow for depth */
+        box-shadow: 0 15px 40px rgba(72, 52, 212, 0.12);
+        
+        max-width: 750px;
+        margin: 0 auto 50px auto; /* Bottom margin badhaya */
+        position: relative; /* Zaroori hai icon ko place karne ke liye */
+        border: 1px solid rgba(255, 255, 255, 0.5); /* Subtle border */
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    /* Hover karne par card thoda aur upar uthega */
+    .testimonial-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 50px rgba(72, 52, 212, 0.18);
+    }
+
+    /* The New "Pop-out" Quote Bubble Icon */
+    .testimonial-card::before {
+        content: '“';
+        font-family: serif;
+        font-size: 45px;
+        line-height: 1;
+        
+        /* Colors for the bubble */
+        color: var(--primary-purple);       /* Purple Text inside */
+        background-color: var(--pista-green); /* Solid Pista Background Circle */
+        
+        /* Circle Shape & Size */
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        
+        /* Centering the quote mark */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        
+        /* Positioning: Overlapping the top edge */
+        position: absolute;
+        top: -35px; /* Adha card ke bahar */
+        left: 40px;
+        
+        /* Glow effect for the bubble */
+        box-shadow: 0 8px 20px rgba(186, 220, 88, 0.4);
+    }
+
+    blockquote {
+        font-style: italic;
+        font-size: 1.3em; /* Thoda bada font */
+        color: var(--primary-dark);
+        margin: 25px 0 30px 0;
+        line-height: 1.6;
+        font-weight: 500;
+    }
+    
+    /* Author Name Styling */
+    .testimonial-card p {
+        color: var(--primary-purple);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 0.9em;
+        display: flex;
+        align-items: center;
+        justify-content: center; /* Center align elements */
+    }
+    
+    /* Decorative Pista Line before the name */
+    .testimonial-card p::before {
+        content: '';
+        display: inline-block;
+        width: 40px;
+        height: 4px;
+        background-color: var(--pista-green);
+        margin-right: 15px;
+        border-radius: 2px;
+    }
+
+    /* :::::: 11. NEWSLETTER :::::: */
+    .newsletter {
+        background: linear-gradient(135deg, var(--primary-purple), var(--primary-dark));
+        color: white;
+        text-align: center;
+        padding: 60px 0;
+    }
+
+    .newsletter h2 {
+        color: white;
+        margin-bottom: 10px;
+    }
+    
+    .newsletter h2::after { background: var(--pista-green); }
+
+    .newsletter form {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 30px;
+        flex-wrap: wrap;
+    }
+
+    .newsletter input[type="email"] {
+        padding: 15px 20px;
+        border: none;
+        border-radius: 50px;
+        width: 350px;
+        font-family: 'Poppins', sans-serif;
+        outline: none;
+    }
+
+    /* :::::: 12. FOOTER :::::: */
+    .footer {
+        background-color: #1e1e2f;
+        color: #a4b0be;
+        padding: 30px 0;
+        text-align: center;
+        font-size: 0.9em;
+        border-top: 5px solid var(--pista-green);
+    }
+
+    /* :::::: 13. RESPONSIVE :::::: */
+    @media (max-width: 768px) {
+        .navbar .container {
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .navbar nav ul {
+            gap: 15px;
+            font-size: 0.9rem;
+        }
+
+        .auth-buttons {
+            margin-top: 10px;
+        }
+
+        .hero h1 {
+            font-size: 2.2em;
+        }
+        
+        .features-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .newsletter input[type="email"] {
+            width: 100%;
+        }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="container">
+    <a href="index.html" class="logo">
+        <span style="color: var(--pista-green);">🚀</span> CODELINE AI
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="login.html" id="nav-dashboard">Dashboard</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="auth-buttons" id="auth-controls">
+      <a href="login.html" class="btn btn-secondary">Login</a>
+      <a href="register.html" class="btn btn-primary">Register</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1 class="animated-text">Unlock Your <span style="color: var(--pista-green);">Potential</span></h1>
+    <p>Master new skills with expert mentors. Join the future of learning today.</p>
+    <a href="#course-catalog-container" class="btn btn-primary btn-lg">Explore Courses</a>
+  </div>
+</section>
+
+<section class="slideshow">
+  <div class="slide-container">
+    <div class="slide fade"><img src="https://via.placeholder.com/1200x400/4834d4/ffffff?text=Full+Stack+Development"></div>
+    <div class="slide fade"><img src="https://via.placeholder.com/1200x400/badc58/4834d4?text=Data+Science+with+Python"></div>
+    <div class="slide fade"><img src="https://via.placeholder.com/1200x400/2ecc71/ffffff?text=Modern+UI/UX+Design"></div>
+  </div>
+</section>
+
+<section class="overview container">
+  <h2>Why Choose LSM?</h2>
+  <p class="section-subtitle">We provide the best tools for your career growth</p>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div style="font-size: 2.5rem; margin-bottom: 10px;">👩‍🏫</div>
+      <h3>Expert Mentors</h3>
+      <p>Guidance from industry leaders and real-world experts.</p>
+    </div>
+    <div class="feature-card">
+      <div style="font-size: 2.5rem; margin-bottom: 10px;">📱</div>
+      <h3>Learn Anywhere</h3>
+      <p>Mobile-friendly platform with 24/7 access to content.</p>
+    </div>
+    <div class="feature-card">
+      <div style="font-size: 2.5rem; margin-bottom: 10px;">💼</div>
+      <h3>Career Boost</h3>
+      <p>Gain practical skills that top employers value.</p>
+    </div>
+    <div class="feature-card">
+      <div style="font-size: 2.5rem; margin-bottom: 10px;">🌐</div>
+      <h3>Global Community</h3>
+      <p>Connect and grow with learners from around the world.</p>
+    </div>
+  </div>
+</section>
+
+<section class="popular-courses">
+  <div class="container">
+    <h2 class="section-title">🔥 Trending Courses</h2>
+    <p class="section-subtitle">Top-rated classes selected just for you</p>
+
+    <div id="course-catalog-container" class="course-grid"></div>
+  </div>
+</section>
+
+<section class="testimonials container">
+  <h2>Success Stories</h2>
+  <p class="section-subtitle">See what our students achieved</p>
+  
+  <div class="testimonial-card">
+    <blockquote>"The UI/UX design course was fantastic. The projects helped me build a portfolio that got me hired in 3 weeks!"</blockquote>
+    <p>— Anjali Sharma, Product Designer</p>
+  </div>
+  
+  <div class="testimonial-card">
+    <blockquote>"LSM's approach to Python is so practical. I finally understand data structures."</blockquote>
+    <p>— Rahul Verma, Data Analyst</p>
+  </div>
+</section>
+
+<section class="newsletter">
+  <div class="container">
+    <h2>Join Our Community 🌐</h2>
+    <p>Subscribe for free tutorials, updates, and exclusive offers.</p>
+    <form>
+      <input type="email" placeholder="Enter your best email address" required>
+      <button type="submit" class="btn btn-primary">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>&copy; 2025 LSM Portal. Designed with 💜 & 🍵 (Pista).</p>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/course-catalog.js"></script>
+
+<script>
+// Slideshow auto-rotation
+let slideIndex = 0;
+showSlides();
+function showSlides() {
+  let slides = document.getElementsByClassName("slide");
+  for (let i = 0; i < slides.length; i++) slides[i].style.display = "none";
+  slideIndex++;
+  if (slideIndex > slides.length) slideIndex = 1;
+  slides[slideIndex - 1].style.display = "block";
+  setTimeout(showSlides, 4000);
+}
+
+// Hero Background Image Rotator with Gradient Persistence
+const heroImages = [
+  'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2071&auto=format&fit=crop', // Group study
+  'https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=2070&auto=format&fit=crop', // Working on laptop
+  'https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=2070&auto=format&fit=crop'  // Friends talking
+];
+let heroIndex = 0;
+
+function changeHeroBackground() {
+  // We keep the linear-gradient in CSS and only change the image via background-image property
+  // Note: Since CSS sets the gradient in ::before, we can set the image on the .hero element directly
+  document.querySelector('.hero').style.backgroundImage = `url('${heroImages[heroIndex]}')`;
+  heroIndex = (heroIndex + 1) % heroImages.length;
+}
+setInterval(changeHeroBackground, 5000);
+changeHeroBackground();
+</script>
+
+</body>
+</html>

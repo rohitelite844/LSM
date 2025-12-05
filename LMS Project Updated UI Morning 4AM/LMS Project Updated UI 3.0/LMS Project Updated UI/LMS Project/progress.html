@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>My Progress - LSM Portal</title>
+    <link rel="stylesheet" href="css/main.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* :::::: 1. GLOBAL VARIABLES (Synced) :::::: */
+        :root {
+            --primary-purple: #4834d4;       /* Deep Royal Purple */
+            --primary-dark: #301b9e;         /* Darker Purple for gradients */
+            --pista-green: #badc58;          /* Fresh Pistachio */
+            --bg-color: #f7f6ff;             /* Very light purple/lavender base */ 
+            --white: #ffffff;
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+            --shadow-light: 0 4px 15px rgba(0,0,0,0.08);
+            --shadow-deep: 0 10px 30px rgba(72, 52, 212, 0.15);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background: var(--bg-color); 
+            display: flex;
+            color: var(--text-dark);
+        }
+
+        .dashboard-wrapper {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        /* :::::: 2. SIDEBAR (Synced with Dashboard) :::::: */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, var(--primary-purple) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem 1rem;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+            z-index: 50;
+        }
+        .logo-area {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+        .sidebar-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .sidebar-nav li {
+            margin-bottom: 0.5rem;
+        }
+        .sidebar-nav a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            transition: background 0.3s, color 0.3s;
+        }
+        .sidebar-nav a:hover {
+            background: rgba(255,255,255,0.15);
+        }
+        .sidebar-nav .active a {
+            background: var(--white);
+            color: var(--primary-purple);
+            font-weight: 600;
+            box-shadow: var(--shadow-light);
+        }
+        /* Utility for Sidebar icons on mobile */
+        .sidebar-nav a span { display: inline-block; }
+        .sidebar-nav a::before { content: none; }
+
+        /* :::::: 3. MAIN CONTENT & HEADER :::::: */
+        .main-content {
+            flex: 1;
+            padding: 2.5rem;
+        }
+
+        .dashboard-header h1 {
+            margin: 0 0 1.5rem;
+            font-size: 2rem;
+            color: var(--primary-purple);
+            font-weight: 700;
+            border-bottom: 2px solid var(--pista-green);
+            padding-bottom: 10px;
+        }
+
+        /* :::::: 4. OVERALL PROGRESS CARD (Big Highlight) :::::: */
+        .overall-progress-card {
+            background: linear-gradient(135deg, var(--primary-purple), var(--primary-dark));
+            color: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        .overall-progress-card h2 {
+            margin: 0 0 0.5rem;
+            font-size: 1.5rem;
+            color: var(--pista-green);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .overall-progress-card #overall-progress-text {
+            font-size: 4rem; /* HUGE number for impact */
+            font-weight: 700;
+            margin: 0;
+            line-height: 1;
+        }
+
+        /* Overall Progress Bar (Wider and bolder) */
+        .overall-progress-bar-container {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            height: 25px; /* Thicker bar */
+            margin-top: 20px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .overall-progress-bar {
+            height: 100%;
+            /* IMP CHANGE: Pista Green Gradient */
+            background: linear-gradient(90deg, var(--pista-green), #cbeb5f); 
+            transition: width 1s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 15px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 1.1rem;
+        }
+        
+        /* :::::: 5. COURSE PROGRESS GRID :::::: */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); /* Wider Cards */
+            gap: 2rem;
+        }
+        .course-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow-light);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 6px solid var(--pista-green); /* Pista Accent */
+        }
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-deep);
+        }
+        .course-card h3 {
+            margin: 0 0 0.5rem;
+            color: var(--primary-dark);
+            font-size: 1.5em;
+        }
+        .course-card .progress-info {
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Individual Course Progress Bar */
+        .progress-bar-container {
+            background: var(--bg-color); /* Light background */
+            border-radius: 8px;
+            overflow: hidden;
+            height: 15px;
+            margin-top: 10px;
+        }
+        .progress-bar {
+            height: 100%;
+            background: var(--primary-purple); /* Purple for individual bars */
+            transition: width 1s ease-in-out;
+            border-radius: 8px;
+        }
+        
+        /* Specific colors for different course progress */
+        .course-card:nth-child(2) .progress-bar { background: #ff9f43; } /* Orange */
+        .course-card:nth-child(3) .progress-bar { background: #1abc9c; } /* Teal/Green */
+        
+        /* :::::: 6. RESPONSIVE ADJUSTMENTS :::::: */
+        @media (max-width: 992px) {
+            .main-content {
+                padding: 1.5rem;
+            }
+        }
+        @media (max-width: 768px) {
+            .sidebar {
+                /* Mini Sidebar style */
+                width: 70px;
+                padding: 1.5rem 0.5rem;
+            }
+            .logo-area {
+                font-size: 0; 
+                margin-bottom: 1.5rem;
+            }
+            .logo-area::before {
+                content: '🎓';
+                font-size: 2rem;
+            }
+            .sidebar-nav a {
+                justify-content: center;
+                gap: 0;
+            }
+            .sidebar-nav a span {
+                display: none;
+            }
+            .sidebar-nav a[data-icon]::before {
+                content: attr(data-icon);
+                font-size: 1.4rem;
+            }
+            .courses-grid {
+                grid-template-columns: 1fr; /* Single column on mobile */
+            }
+            .overall-progress-card #overall-progress-text {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="logo-area">🎓 LSM Portal</div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="dashboard.html" data-icon="🏠">🏠 <span>Dashboard</span></a></li>
+                    <li><a href="my-courses.html" data-icon="📚">📚 <span>My Courses</span></a></li>
+                    <li class="active"><a href="progress.html" data-icon="📈">📈 <span>Progress</span></a></li>
+                    <li><a href="discussions.html" data-icon="💬">💬 <span>Discussions</span></a></li>
+                    <li><a href="profile.html" data-icon="⚙️">⚙️ <span>Profile</span></a></li>
+                    <li><a href="#" id="logout-link" data-icon="🚪">🚪 <span>Logout</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="dashboard-header">
+                <h1>📈 My Learning Progress</h1>
+            </header>
+            
+            <section class="overall-progress-card">
+                <h2>Overall Learning Status</h2>
+                <p id="overall-progress-text">45%</p>
+                <div class="overall-progress-bar-container">
+                    <div id="overall-progress-bar" class="overall-progress-bar" style="width: 45%;">
+                        45%
+                    </div>
+                </div>
+            </section>
+
+            <div class="courses-grid" id="progress-list">
+                
+                <div class="course-card">
+                    <h3>Java Full Stack Development</h3>
+                    <div class="progress-info">
+                        <span>Topics Completed: 12 / 20</span>
+                        <span>60%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 60%;"></div>
+                    </div>
+                    <small style="color:var(--text-light); display:block; margin-top:10px;">Next Goal: Spring Boot Module</small>
+                </div>
+                
+                <div class="course-card">
+                    <h3>Python Data Science</h3>
+                    <div class="progress-info">
+                        <span>Topics Completed: 8 / 20</span>
+                        <span>40%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 40%;"></div>
+                    </div>
+                    <small style="color:var(--text-light); display:block; margin-top:10px;">Next Goal: Pandas for Data Analysis</small>
+                </div>
+                
+                <div class="course-card">
+                    <h3>C++ Programming</h3>
+                    <div class="progress-info">
+                        <span>Topics Completed: 24 / 30</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 80%;"></div>
+                    </div>
+                    <small style="color:var(--text-light); display:block; margin-top:10px;">Next Goal: Final Project Submission</small>
+                </div>
+                
+            </div>
+        </main>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/progress.js"></script>
+</body>
+</html>
